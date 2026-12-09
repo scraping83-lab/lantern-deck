@@ -40,8 +40,8 @@
     {
       "id": "git-cherry-pick",
       "front": "What does git cherry-pick do?",
-      "back": "",
-      "difficulty": "Medium"
+      "back": "Applies the changes from one specific commit onto the current branch.",
+      "difficulty": "medium"
     }
   ]
 }
