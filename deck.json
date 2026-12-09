@@ -1,0 +1,41 @@
+{
+  "deck": "Lantern Prep: Git Basics",
+  "cards": [
+    {
+      "id": "git-clone",
+      "front": "What does git clone do?",
+      "back": "Copies an existing repository from a remote onto your machine.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-stage",
+      "front": "What does git add do?",
+      "back": "Stages changes so they are included in the next commit.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "git-branch",
+      "front": "What is a branch?",
+      "back": "A movable pointer to a line of commits, so work can happen in parallel.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-rebase",
+      "front": "What does git rebase do?",
+      "back": "Replays your commits on top of another branch's commits, producing a linear history.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "git-stash",
+      "front": "When would you use git stash?",
+      "back": "To set unfinished changes aside, for example to switch branches before committing.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "git-reset",
+      "front": "What is the difference between git reset and git revert?",
+      "back": "reset moves the branch pointer and rewrites history; revert adds a new commit that undoes a change.",
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$deck</title>
+<style>
+  body { font-family: Inter, Arial, sans-serif; background: #EEF2F6; color: #1F2A30; margin: 0; padding: 2.5rem 1rem; }
+  main { max-width: 64rem; margin: 0 auto; }
+  h1 { font-weight: 600; margin: 0 0 0.25rem; }
+  .lead { color: #5E6B73; margin: 0 0 1rem; }
+  .filters { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .filters button { border: 1px solid #C9D1D8; background: #FFFFFF; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; color: #3B4A52; }
+  .filters button.on { background: #2B4C7E; border-color: #2B4C7E; color: #FFFFFF; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { perspective: 900px; height: 180px; cursor: pointer; }
+  .inner { position: relative; width: 100%; height: 100%; transition: transform 0.4s; transform-style: preserve-3d; }
+  .card.flipped .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-weight: 600; box-shadow: 0 6px 20px rgba(31, 42, 48, 0.08); }
+  .front { background: #FFFFFF; }
+  .back { background: #2B4C7E; color: #FFFFFF; transform: rotateY(180deg); font-weight: 400; }
+  .tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #5E6B73; font-weight: 700; }
+  .back .tag { color: #C8D6EA; }
+  .hint { text-align: center; color: #5E6B73; font-size: 14px; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+$body
+<p class="hint">Click a card to flip it. Filter by difficulty above.</p>
+</main>
+<script>
+  document.querySelectorAll('.card').forEach((card) => {
+    card.onclick = () => card.classList.toggle('flipped');
+  });
+  const buttons = document.querySelectorAll('.filters button');
+  buttons.forEach((button) => {
+    button.onclick = () => {
+      buttons.forEach((other) => other.classList.toggle('on', other === button));
+      const level = button.dataset.level;
+      document.querySelectorAll('.card').forEach((card) => {
+        card.style.display = level === 'all' || card.dataset.level === level ? '' : 'none';
+      });
+    };
+  });
+</script>
+</body>
+</html>
