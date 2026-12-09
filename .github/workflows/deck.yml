@@ -31,7 +31,7 @@ jobs:
       - run: python scripts/check_deck.py
 
   deploy:
-    needs: [build]
+    needs: [check, build]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     environment:
