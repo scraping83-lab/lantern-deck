@@ -21,6 +21,14 @@ jobs:
           python-version: "3.12"
       - name: Build the deck
         run: python scripts/build_deck.py
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_deck.py
 
   deploy:
     needs: [build]
