@@ -36,6 +36,12 @@
       "front": "What is the difference between git reset and git revert?",
       "back": "reset moves the branch pointer and rewrites history; revert adds a new commit that undoes a change.",
       "difficulty": "hard"
+    },
+    {
+      "id": "git-cherry-pick",
+      "front": "What does git cherry-pick do?",
+      "back": "",
+      "difficulty": "Medium"
     }
   ]
 }
