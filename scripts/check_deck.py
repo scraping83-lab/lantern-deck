@@ -15,11 +15,13 @@ def main():
         failures.append(f'{cid}: missing "{key}"')
       if card.get("difficulty") and card["difficulty"] not in DIFFICULTIES:
         failures.append(f'{cid}: difficulty "{card["difficulty"]}" is not one of easy, medium, hard')
-      if cid in seen:
+    if cid in seen:
+      failures.append(f"{cid}: duplicate id")
+    seen.add(cid)
   if failures:
     print("Deck failures:")
-    for failures in failures:
-      print(f"- {failures}")
+    for failure in failures:
+      print(f"- {failure}")
     sys.exit(1)
   print(f"All {len(cards)} cards pass the deck checks")
 if __name__ == "__main__":
